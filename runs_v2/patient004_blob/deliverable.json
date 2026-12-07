@@ -1,0 +1,10 @@
+{
+  "lv_ml": 261.31,
+  "rv_ml": 106.26,
+  "flagged_slices": [
+    4,
+    5
+  ],
+  "issue_type": "stray_component",
+  "qa_note": "The mask is not usable as is because slices 4 and 5 contain extra disconnected blood-pool components (RV at 4 and 5, LV at 5). Slice 5 also shows reduced LV boundary contact with myocardium, consistent with a stray LV component rather than a true ring break. No label swap is evident, and RV absence on apical slices 8\u20139 can be physiologic. Remove the stray components, verify a single connected LV/RV cavity per slice, and recompute volumes before volumetric analysis."
+}

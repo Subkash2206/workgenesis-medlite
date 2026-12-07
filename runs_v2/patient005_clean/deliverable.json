@@ -1,0 +1,7 @@
+{
+  "lv_ml": 290.8,
+  "rv_ml": 170.46,
+  "flagged_slices": [],
+  "issue_type": "none",
+  "qa_note": "The mask appears usable as-is: LV and RV are single connected components on all slices where present, and the LV is fully enclosed by myocardium with no ring breaks. No stray components or label swaps are evident from the inspection. The only minor observation is absence of RV label on slice 0, which can be anatomically plausible at an edge slice and does not warrant flagging. LV volume is 290.80 mL and RV volume is 170.46 mL; proceed with volumetric analysis, with standard clinical review if the LV volume is unexpected."
+}

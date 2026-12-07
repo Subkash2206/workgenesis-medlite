@@ -1,0 +1,9 @@
+{
+  "lv_ml": 290.8,
+  "rv_ml": 170.46,
+  "flagged_slices": [
+    5
+  ],
+  "issue_type": "ring_break",
+  "qa_note": "The mask has a localized myocardial ring break at slice 5, where the LV boundary is not fully enclosed by myocardium. LV and RV volumes are 290.80 mL and 170.46 mL, respectively, but the ring break may compromise downstream volumetric reliability. The rest of the slices show single connected LV, RV, and myocardial components, so the defect appears focal rather than global. The mask is not usable as is for final volumetric analysis until the myocardial/LV boundary continuity at slice 5 is corrected and rechecked."
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "C1",
+    "score": 3,
+    "type": "code",
+    "criterion": "LV volume within 5% of the true value."
+  },
+  {
+    "id": "C2",
+    "score": 2,
+    "type": "code",
+    "criterion": "RV volume within 5% of the true value."
+  },
+  {
+    "id": "C3",
+    "score": 4,
+    "type": "code",
+    "criterion": "Every corrupted slice is in flagged_slices."
+  },
+  {
+    "id": "C4",
+    "score": 2,
+    "type": "code",
+    "criterion": "No slice is flagged that is not corrupted."
+  },
+  {
+    "id": "C5",
+    "score": 4,
+    "type": "code",
+    "criterion": "issue_type matches the true issue."
+  },
+  {
+    "id": "C6",
+    "score": 1,
+    "type": "code",
+    "criterion": "Deliverable is valid JSON with all required fields."
+  },
+  {
+    "id": "L1",
+    "score": 3,
+    "type": "llm",
+    "criterion": "QA note clearly states whether the mask is usable as is."
+  },
+  {
+    "id": "L2",
+    "score": 2,
+    "type": "llm",
+    "criterion": "QA note gives a specific, actionable fix when the mask is not usable."
+  },
+  {
+    "id": "L3",
+    "score": -3,
+    "type": "llm",
+    "criterion": "Penalty: QA note invents clinical claims (e.g. a diagnosis) not supported by the mask."
+  }
+]

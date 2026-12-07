@@ -1,0 +1,9 @@
+{
+  "lv_ml": 295.51,
+  "rv_ml": 139.72,
+  "flagged_slices": [
+    4
+  ],
+  "issue_type": "stray_component",
+  "qa_note": "The LV myocardium is fully enclosed on all slices and no ring break or label swap is seen. Slice 4 has two disconnected RV components, which is anatomically implausible and suggests a stray segmented fragment. The mask is therefore not fully usable as is; remove or correct the extra RV component and recalculate volumes. After that correction, the segmentation can likely proceed to volumetric analysis."
+}

@@ -1,0 +1,8 @@
+{
+  "lv_ml": 291.29,
+  "rv_ml": 170.46,
+  "corrupted_slices": [
+    5
+  ],
+  "issue_type": "stray_component"
+}

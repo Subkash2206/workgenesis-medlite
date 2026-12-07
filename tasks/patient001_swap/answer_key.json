@@ -1,0 +1,8 @@
+{
+  "lv_ml": 268.41,
+  "rv_ml": 166.82,
+  "corrupted_slices": [
+    5
+  ],
+  "issue_type": "label_swap"
+}

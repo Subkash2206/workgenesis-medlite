@@ -1,0 +1,9 @@
+{
+  "lv_ml": 237.28,
+  "rv_ml": 129.83,
+  "flagged_slices": [
+    5
+  ],
+  "issue_type": "ring_break",
+  "qa_note": "The LV and RV volumes are 237.28 mL and 129.83 mL, respectively. Slice 5 is anatomically implausible: the myocardium does not form a complete ring around the LV, with only 0.43 of the LV boundary touching MYO, and the LV label is split into two connected components. The mask is not usable as is for final volumetric analysis. Restore a continuous myocardial ring at slice 5 and remove or reassign the stray LV component, then rerun the volume and connectivity checks."
+}

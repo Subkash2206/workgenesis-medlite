@@ -1,0 +1,8 @@
+{
+  "lv_ml": 265.74,
+  "rv_ml": 94.43,
+  "corrupted_slices": [
+    5
+  ],
+  "issue_type": "ring_break"
+}

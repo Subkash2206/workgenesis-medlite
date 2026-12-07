@@ -1,0 +1,9 @@
+{
+  "lv_ml": 277.32,
+  "rv_ml": 192.33,
+  "flagged_slices": [
+    5
+  ],
+  "issue_type": "stray_component",
+  "qa_note": "The mask is not usable as is because slice 5 contains an extra disconnected LV component and the LV boundary is only 86% apposed to myocardium there, consistent with a stray component. The LV and RV volumes are 277.32 mL and 192.33 mL, respectively. Remove or reassign the stray LV component on slice 5 and re-check that slice; the rest of the stack shows no ring break or label swap."
+}

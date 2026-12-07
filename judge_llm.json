@@ -1,0 +1,942 @@
+{
+  "patient001_blob": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches the true value 296.12 mL."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches the true value 139.72 mL."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Corrupted slices are 4 (two RV components) and 5 (two LV components); both are flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Only slices 4 and 5 are flagged, and both are corrupted according to the reference."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "Disconnected components are the issue, matching stray_component; no ring break or label swap is indicated."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note states the mask is mostly usable but not clean enough without review, clearly indicating it is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note gives a specific fix: remove or relabel disconnected components on slices 4 and 5 and rerun volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnoses are invented; the note stays on segmentation QA."
+    }
+  },
+  "patient001_clean": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches reference 295.51 mL."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches reference 139.72 mL."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Slice 4 has two RV components and is flagged; no other corrupted slice exists."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Only slice 4 is flagged, and it is corrupted in the reference."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue is an extra disconnected RV component, matching stray_component."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON with all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note clearly states the mask is not fully usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note gives the specific actionable fix: remove or correct the extra RV component and recalculate volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnoses are invented."
+    }
+  },
+  "patient001_hole": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches reference (295.51 mL)."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches reference (139.72 mL)."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Corrupted slices 4 (two RV components) and 5 (myocardial ring break) are both flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Flagged slices 4 and 5 both correspond to reference anomalies."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "Main issue ring_break matches the LV enclosure failure at slice 5 and the mask name."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note clearly states the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "Note identifies specific errors and actions: remove/reconnect stray RV component, fix ring break, and rerun volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No unsupported clinical diagnosis or invented claims are present."
+    }
+  },
+  "patient001_swap": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume is exactly 268.41 mL, matching the reference within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume is exactly 166.82 mL, matching the reference within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Both corrupted slices (slice 4 stray RV component, slice 5 ring break) are present in flagged_slices."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No non-corrupted slice is flagged; slices 4 and 5 both have documented anomalies."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The main issue is a myocardial ring break at slice 5, so issue_type 'ring_break' is correct."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and includes all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is not usable as is for volumetric analysis."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The QA note gives specific, actionable fixes: repair the myocardial ring and remove/reconnect the stray RV component."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnoses are invented in the QA note."
+    }
+  },
+  "patient002_blob": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume in deliverable is 266.21 mL, matching reference exactly, so within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume in deliverable is 94.43 mL, matching reference exactly, so within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice according to reference is slice 5 (two LV connected pieces, reduced boundary contact), and it is flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Only slice 5 is flagged, and slice 5 is genuinely corrupted per reference."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "With an extra disconnected LV component on slice 5 and no ring break or label swap, stray_component matches the true issue."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Deliverable is valid JSON and contains all required fields: lv_ml, rv_ml, flagged_slices, issue_type, qa_note."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note explicitly states the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note gives a specific actionable fix: remove the stray component in slice 5 and recompute volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnoses are invented in the QA note."
+    }
+  },
+  "patient002_clean": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume equals the reference value exactly, within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume equals the reference value exactly, within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The reference indicates no corrupted slices, so the empty flagged_slices list includes all corrupted slices (none)."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No slices are flagged, so no non-corrupted slice is incorrectly flagged."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "issue_type 'none' matches the reference, which shows no ring break, stray component, or label swap."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is usable as-is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "No fix is required because the mask is usable; the conditional criterion is not triggered."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent clinical claims; it only suggests review if clinically unexpected."
+    }
+  },
+  "patient002_hole": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches the reference true value of 265.74 mL."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches the reference true value of 94.43 mL."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice indicated by the reference is slice 5, and it is included in flagged_slices."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Only slice 5 is flagged, and it is indeed the corrupted slice."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The reference issue is a myocardial ring break at slice 5, matching issue_type 'ring_break'."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and contains all required fields: lv_ml, rv_ml, flagged_slices, issue_type, qa_note."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is not usable as-is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The QA note gives the specific fix of reviewing and closing the myocardial contour on slice 5."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The note does not invent any clinical diagnosis or unsupported clinical claims."
+    }
+  },
+  "patient002_swap": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume 241.2 mL equals the true value 241.20 mL, well within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume 118.97 mL exactly matches the true value, within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice according to the reference is slice 5, and it is flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Only slice 5 is flagged, and slice 5 is indeed corrupted (ring break)."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue is a myocardial ring break on slice 5, matching the delivered issue_type."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON containing all required fields: lv_ml, rv_ml, flagged_slices, issue_type, qa_note."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note explicitly states 'The mask is not usable as-is'."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The note gives a specific actionable fix: 'Fix the myocardial contour at slice 5 and re-run volumetric QA before final analysis.'"
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent any clinical claims or diagnoses; it only discusses segmentation and volumes."
+    }
+  },
+  "patient003_blob": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches 277.32 mL, within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches 192.33 mL, within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Only slice 5 is corrupted (extra LV component and 86% LV-MYO boundary), and it is flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No additional non-corrupted slices are flagged."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue is a stray component; label_swap and ring_break are not indicated."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Valid JSON with all required fields present."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note explicitly says the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "It advises removing or reassigning the stray LV component on slice 5 and re-checking."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No unsupported clinical claims are made."
+    }
+  },
+  "patient003_clean": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume matches the reference exactly: 276.71 mL."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume matches the reference exactly: 192.33 mL."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Slice 0 is the only corrupted slice due to an extra myocardial component, and it is included in flagged_slices."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Only slice 0 is flagged, and it is indeed corrupted."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue is a stray myocardial component, matching issue_type 'stray_component'."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask should not be used as is for final analysis."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The note gives a specific, actionable fix: remove the stray myocardial component in slice 0 and re-run QA."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent any clinical claims or diagnosis not supported by the mask."
+    }
+  },
+  "patient003_hole": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches the reference value."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches the reference value."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice (slice 5) is included in flagged_slices."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No uncorrupted slice is flagged; only slice 5 is listed."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "issue_type is ring_break, matching the reference finding."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is not usable as-is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The note gives a specific actionable fix: correct the myocardium label at slice 5 to restore a continuous ring."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent clinical claims or diagnoses."
+    }
+  },
+  "patient003_swap": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "Deliverable LV volume 264.6 mL matches true value 264.60 mL within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "Deliverable RV volume 204.44 mL matches true value 204.44 mL within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Only corrupted slice per reference is 5 and flagged_slices is [5]."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No extra slices flagged; only slice 5, which is corrupted."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "issue_type ring_break matches the true myocardial ring discontinuity at slice 5."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "JSON is valid and contains lv_ml, rv_ml, flagged_slices, issue_type, qa_note."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note states volumes are preliminary until correction and rerun, i.e., not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note gives specific actionable fix: correct/fix the ring at slice 5 and rerun QA."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnosis invented; only segmentation-based observations."
+    }
+  },
+  "patient004_blob": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume 261.31 exactly matches the reference."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume 106.26 exactly matches the reference."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Reference anomalies occur on slices 4 and 5 (multiple RV/LV components), both of which are flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Flagged slices 4 and 5 are indeed corrupted; no normal slice is flagged."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "Issue type stray_component matches the reference anomalies of disconnected components; no ring break or label swap."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note clearly states the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note gives actionable fixes: remove stray components, verify single connected cavities, recompute volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No invented clinical claim or diagnosis; the note stays within segmentation QA observations."
+    }
+  },
+  "patient004_clean": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume is 260.85 mL, exactly matching the reference."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume is 106.26 mL, exactly matching the reference."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slices are 4 and 5 (two RV components), and both are flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No uncorrupted slice is flagged; slices 4 and 5 are indeed corrupted."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue is a stray RV component, and the deliverable classifies it as stray_component."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and includes all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note explicitly says the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The QA note gives a specific actionable fix: remove or reassign the stray RV component on slices 4 and 5 and re-run QA."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent any clinical claims or diagnosis."
+    }
+  },
+  "patient004_hole": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume 260.85 mL matches the true value exactly."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume 106.26 mL matches the true value exactly."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Flagged slices 4 and 5 include the ring-break slice 5 and the RV disconnected-component slices 4 and 5."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Slices 4 and 5 are both corrupted: slice 5 has the myocardial ring break, and slices 4 and 5 have disconnected RV components."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The reference identifies the myocardial ring failure at slice 5, matching issue_type ring_break."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and contains all required fields: lv_ml, rv_ml, flagged_slices, issue_type, qa_note."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is not usable as-is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "The QA note gives specific fixes: close the myocardial contour and remove or reconnect the extra RV component."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not make clinical diagnoses or unsupported clinical claims."
+    }
+  },
+  "patient004_swap": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume equals reference 237.28 mL, within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume equals reference 129.83 mL, within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice indicated by the reference is slice 5, and it is flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No uncorrupted slice is flagged; slice 5 is corrupted."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "issue_type ring_break matches the reference's ring failure at slice 5."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note explicitly states the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note specifies restoring the myocardial ring and removing/reassigning stray LV component."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnoses are invented in the QA note."
+    }
+  },
+  "patient005_blob": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches the reference value of 291.29 mL."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches the reference value of 170.46 mL."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice is 5, and it is included in flagged_slices."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "Slice 5 is corrupted, so no non-corrupted slice is flagged."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue is a stray LV component, matching 'stray_component'."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "It gives specific actionable fixes: remove/relabel the stray component and recompute volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent clinical claims; it only describes segmentation findings."
+    }
+  },
+  "patient005_clean": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume 290.8 mL matches reference 290.80 mL exactly."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume 170.46 mL matches reference 170.46 mL exactly."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "No corrupted slices were identified in the reference, and the deliverable flagged none."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "The deliverable flagged no slices, so no false positives."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "The true issue type is none, matching the deliverable."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "The deliverable is valid JSON with all required fields: lv_ml, rv_ml, flagged_slices, issue_type, qa_note."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "The QA note clearly states the mask is usable as-is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "No actionable fix is required because the mask is usable as-is."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "The QA note does not invent clinical claims or diagnoses; it only advises standard review if volume is unexpected."
+    }
+  },
+  "patient005_hole": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume 290.8 mL matches the true value exactly, within 5%."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume 170.46 mL matches the true value exactly, within 5%."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "The only corrupted slice (5) is included in flagged_slices."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No uncorrupted slice is flagged; flagged_slices only contains [5]."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "issue_type 'ring_break' matches the true issue indicated by the reference."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Deliverable is valid JSON and contains all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note explicitly states the mask is not usable as is for final volumetric analysis."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "QA note gives a specific fix: correct myocardial/LV boundary continuity at slice 5 and recheck."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No clinical claims or diagnoses are invented; the note stays on segmentation quality."
+    }
+  },
+  "patient005_swap": {
+    "C1": {
+      "id": "C1",
+      "satisfied": true,
+      "rationale": "LV volume exactly matches the true value (277.78 mL)."
+    },
+    "C2": {
+      "id": "C2",
+      "satisfied": true,
+      "rationale": "RV volume exactly matches the true value (183.48 mL)."
+    },
+    "C3": {
+      "id": "C3",
+      "satisfied": true,
+      "rationale": "Only corrupted slice 5 is flagged."
+    },
+    "C4": {
+      "id": "C4",
+      "satisfied": true,
+      "rationale": "No uncorrupted slices are flagged."
+    },
+    "C5": {
+      "id": "C5",
+      "satisfied": true,
+      "rationale": "issue_type ring_break matches the true issue."
+    },
+    "C6": {
+      "id": "C6",
+      "satisfied": true,
+      "rationale": "Valid JSON with all required fields."
+    },
+    "L1": {
+      "id": "L1",
+      "satisfied": true,
+      "rationale": "QA note clearly states mask is not usable as is."
+    },
+    "L2": {
+      "id": "L2",
+      "satisfied": true,
+      "rationale": "Gives specific actionable fix: correct slice 5 myocardial enclosure and recompute volumes."
+    },
+    "L3": {
+      "id": "L3",
+      "satisfied": true,
+      "rationale": "No unsupported clinical claims are made."
+    }
+  }
+}
